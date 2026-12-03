@@ -2,8 +2,8 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\app"
+    "\\src\\app",
+    "\\src\\app\\faculty-list"
   ],
-  "SelectedNode": "\\src\\app\\models.ts",
   "PreviewInSolutionExplorer": false
 }

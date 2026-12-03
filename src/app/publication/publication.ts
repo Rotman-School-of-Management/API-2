@@ -31,7 +31,10 @@ export class Publication {
   filterPubs(pubs: PublicationItem[]): PublicationItem[] {
     const q = this.filterText.trim().toLowerCase();
     if (!q) return pubs;
-    return pubs.filter(p => (p.Title ?? '').toLowerCase().includes(q));
+    return pubs.filter(p =>
+      (p.Title ?? '').toLowerCase().includes(q) ||
+      (p.PublicationType ?? '').toLowerCase().includes(q)
+    );
   }
 
   startEdit(p: PublicationItem) {
