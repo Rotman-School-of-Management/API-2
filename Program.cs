@@ -3,13 +3,15 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Enable CORS policy
+// 1. Define the CORS policy
 builder.Services.AddCors(options =>
 {
-  options.AddPolicy("ng", policy =>
-      policy.WithOrigins("http://localhost:4200")
-            .AllowAnyHeader()
-            .AllowAnyMethod());
+    options.AddPolicy("AllowFrontendApp", policy =>
+    {
+       policy.WithOrigins("http://localhost:4200", "https://fmgmt-2.rotman.utoronto.ca")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
 });
 
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -21,7 +23,7 @@ builder.Services.AddControllers()
 var app = builder.Build();
 
 app.UseHttpsRedirection();
-app.UseCors("ng");
+app.UseCors("AllowFrontendApp");
 app.MapControllers();
 
 app.Run();
