@@ -65,6 +65,32 @@ export class FacultyService {
       })
       .pipe(tap(() => this.refresh$.next()));
   }
+  createPublication(facultyId: string, p: Partial<PublicationItem>) {
+    const year = p.YearPublished != null
+      ? `<YearPublished>${p.YearPublished}</YearPublished>`
+      : '';   // omitted element becomes null in the API
+
+    const xml =
+      `<Publication>` +
+      `<Title>${this.esc(p.Title ?? '')}</Title>` +
+      `<PublicationType>${this.esc(p.PublicationType ?? '')}</PublicationType>` +
+      `<Publisher>${this.esc(p.Publisher ?? '')}</Publisher>` +
+      year +
+      `</Publication>`;
+
+    return this.http
+      .post(`${this.url}/${encodeURIComponent(facultyId)}/publications`, xml, {
+        headers: { 'Content-Type': 'application/xml' },
+        responseType: 'text'
+      })
+      .pipe(tap(() => this.refresh$.next()));
+  }
+  
+  deletePublication(publicationsId: number) {
+    return this.http
+      .delete(`${this.url}/publications/${publicationsId}`, { responseType: 'text' })
+      .pipe(tap(() => this.refresh$.next()));
+}
 
   private esc(s: string): string {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

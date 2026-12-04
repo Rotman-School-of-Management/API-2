@@ -7,6 +7,46 @@
     <span class="division-badge">{{ f.Division }}</span>
   </header>
 
+  <!-- Add panel: shown only while adding a new publication -->
+  @if (adding) {
+  <section class="edit-panel">
+    <h2 class="edit-heading">Add new publication</h2>
+
+    <div class="edit-grid">
+      <label class="field field-wide">
+        <span>Title</span>
+        <input type="text" [(ngModel)]="newPub.Title" name="newTitle">
+      </label>
+
+      <label class="field">
+        <span>PublicationType</span>
+        <input type="text" [(ngModel)]="newPub.PublicationType" name="newPublicationType">
+      </label>
+
+      <label class="field">
+        <span>Publisher</span>
+        <input type="text" [(ngModel)]="newPub.Publisher" name="newPublisher">
+      </label>
+
+      <label class="field field-year">
+        <span>Year</span>
+        <input type="number" [(ngModel)]="newPub.YearPublished" name="newYear">
+      </label>
+    </div>
+
+    @if (errorMsg) {
+    <p class="error">{{ errorMsg }}</p>
+    }
+
+    <div class="actions">
+      <button class="btn btn-primary" (click)="add(f.FacultyID)" [disabled]="saving">
+        {{ saving ? 'Saving…' : 'Add publication' }}
+      </button>
+      <button class="btn" (click)="cancelAdd()" [disabled]="saving">Cancel</button>
+    </div>
+  </section>
+  }
+
   <!-- Edit panel: shown only while a publication is being edited -->
   @if (draft) {
   <section class="edit-panel">
@@ -47,7 +87,10 @@
   </section>
   }
 
-  <h2 class="section-title">Publications ({{ f.publications.length }})</h2>
+  <div class="section-head">
+    <h2 class="section-title">Publications ({{ f.publications.length }})</h2>
+    <button class="btn btn-primary" (click)="startAdd()" [disabled]="adding">+ Add New</button>
+  </div>
 
   @if (f.publications.length) {
   <div class="filter-bar">
@@ -81,6 +124,11 @@
       <div class="actions">
         <button class="btn" (click)="startEdit(p)">Edit</button>
       </div>
+
+      <div class="actions">
+	    <button class="btn" (click)="startEdit(p)">Edit</button>
+	    <button class="btn btn-danger" (click)="remove(p)">Delete</button>
+</div>
     </li>
     }
   </ul>
