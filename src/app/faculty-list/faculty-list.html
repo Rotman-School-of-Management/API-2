@@ -9,7 +9,6 @@
     <input [(ngModel)]="draft.Position" name="position" [disabled]="saving" />
   </label>
 
-
   <label>
     Division
     <input type="text" [(ngModel)]="draft.Division" [disabled]="!editing || saving"
@@ -34,11 +33,29 @@
 <p class="error">{{ error }}</p>
 }
 
-<!-- original filter box -->
-<!-- keep your existing filter input exactly as it is, e.g.: -->
-<input type="text" class="filter-box" [(ngModel)]="filterText" placeholder="Filter faculty..." />
-
 @if (faculty$ | async; as list) {
+
+@let filtered = filterFaculty(list);
+
+<div class="filter-row">
+  <input type="text" class="filter-box" [(ngModel)]="filterText" placeholder="Filter faculty..." />
+
+  <select class="division-select" [(ngModel)]="selectedDivision">
+    <option value="">All Divisions</option>
+    @for (d of getDivisions(list); track d) {
+    <option [value]="d">{{ d }}</option>
+    }
+  </select>
+
+  @if (hasActiveFilters) {
+  <button type="button" class="clear-btn" (click)="clearFilters()">Clear filters</button>
+  }
+</div>
+
+<div class="result-count">
+  Showing {{ filtered.length }} of {{ list.length }}
+</div>
+
 <div class="row header" aria-hidden="true">
   <span class="name">Name</span>
   <span class="position">Position</span>
@@ -47,14 +64,11 @@
   <span class="action-spacer">Actions </span>
 </div>
 
-
-
-  @for (f of filterFaculty(list); track f.FacultyID) {
+  @for (f of filtered; track f.FacultyID) {
 <div class="row" [class.selected]="editing?.Id === f.Id">
   <span class="name">{{ f.FName }} {{ f.LName }}</span>
   <span class="position">{{ f.Position }}</span>
   <span class="division">{{ f.Division }}</span>
-
 
   <span class="name">
     <a class="pub-link" [routerLink]="['/publications', f.FacultyID]">
@@ -64,5 +78,9 @@
 
   <button type="button" (click)="startEdit(f)" [disabled]="saving">Edit</button>
 </div>
+  }
+
+  @if (!filtered.length) {
+  <p class="no-results">No faculty match your filters.</p>
   }
 }

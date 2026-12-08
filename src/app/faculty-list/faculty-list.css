@@ -277,3 +277,59 @@ button {
       background: var(--accent);
       color: #fff;
     }
+.filter-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;   /* was 16px; the count line now adds its own space below */
+}
+
+.result-count {
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #666;
+}
+
+.filter-row .filter-box {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.division-select {
+  flex: 0 0 240px;
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.clear-btn {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  font-size: 14px;
+  background: #fff;
+  color: #e60277;
+  border: 1px solid #e60277;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: #e60277;
+  color: #fff;
+}
+
+.result-count {
+  flex: 0 0 auto;
+  font-size: 13px;
+   color: #e60277;
+  white-space: nowrap;
+}
+
+.no-results {
+  padding: 16px 0;
+  color: #666;
+  font-style: italic;
+}

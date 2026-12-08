@@ -22,17 +22,34 @@ export class FacultyList {
   draft = { FName: '', Position: '', Division: '' };
   saving = false;
   error = '';
+ selectedDivision = '';
+ 
+ getDivisions(list: FacultyItem[]): string[] {
+   return Array.from(
+     new Set(list.map(f => (f.Division ?? '').trim()).filter(Boolean))
+   ).sort((a, b) => a.localeCompare(b));
+ }
+ 
+ filterFaculty(list: FacultyItem[]): FacultyItem[] {
+   const words = this.filterText.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ 
+   return list.filter(f => {
+     if (this.selectedDivision && (f.Division ?? '').trim() !== this.selectedDivision) {
+       return false;
+     }
+     if (!words.length) return true;
+     const haystack = `${f.FName ?? ''} ${f.LName ?? ''} ${f.Position ?? ''} ${f.Division ?? ''}`.toLowerCase();
+     return words.every(w => haystack.includes(w));
+   });
+}
+get hasActiveFilters(): boolean {
+  return !!this.filterText.trim() || !!this.selectedDivision;
+}
 
-  filterFaculty(list: FacultyItem[]): FacultyItem[] {
-    const words = this.filterText.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) return list;
-
-    return list.filter(f => {
-      const haystack = `${f.FName ?? ''} ${f.LName ?? ''} ${f.Position ?? ''} ${f.Division ?? ''}`.toLowerCase();
-      return words.every(w => haystack.includes(w));
-    });
-  }
-
+clearFilters() {
+  this.filterText = '';
+  this.selectedDivision = '';
+}
   startEdit(f: FacultyItem) {
     this.editing = f;
     this.draft = { FName: f.FName, Position: f.Position, Division: f.Division };
