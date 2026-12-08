@@ -1,6 +1,7 @@
 using FacultyApi.Data;
 using FacultyApi.Dtos;
 using Microsoft.AspNetCore.Mvc;
+using FacultyApi.Models;   // <-- add this
 using Microsoft.EntityFrameworkCore;
 
 namespace FacultyApi.Controllers;
@@ -82,6 +83,31 @@ public class FacultyController : ControllerBase
 
     await tx.CommitAsync();
     return NoContent();
+  }
+  
+    // POST /api/faculty/F123/publications
+    [HttpPost("{facultyId}/publications")]
+    [Consumes("application/xml")]
+    public async Task<IActionResult> AddPublication(string facultyId, [FromBody] PublicationUpdateDto dto)
+    {
+      if (string.IsNullOrWhiteSpace(dto.Title))
+        return BadRequest("Title is required.");
+  
+      var exists = await _db.Faculty.AnyAsync(f => f.FacultyID == facultyId);
+      if (!exists) return NotFound();
+  
+      var publication = new Publication
+      {
+        FacultyID = facultyId,
+        Title = dto.Title,
+        Publisher = dto.Publisher,
+        PublicationType = dto.PublicationType,
+        YearPublished = dto.YearPublished ?? 0   // same fallback as your update action
+      };
+  
+      _db.Publications.Add(publication);
+      await _db.SaveChangesAsync();
+      return NoContent();
   }
 
   // PUT /api/faculty/publications/10

@@ -80,3 +80,9 @@ C:\Users\yangd\FacultyApiNew\obj\Debug\net10.0\FacultyApiNew.pdb
 C:\Users\yangd\FacultyApiNew\obj\Debug\net10.0\FacultyApiNew.genruntimeconfig.cache
 C:\Users\yangd\FacultyApiNew\obj\Debug\net10.0\ref\FacultyApiNew.dll
 C:\Users\yangd\FacultyApiNew\obj\Debug\net10.0\FacultyApiNew.sourcelink.json
+C:\Users\yangd\FacultyApiNew\bin\Debug\net10.0\publish\web.config
+C:\Users\yangd\FacultyApiNew\bin\Debug\net10.0\publish\appsettings.Development.json
+C:\Users\yangd\FacultyApiNew\bin\Debug\net10.0\publish\appsettings.json
+C:\Users\yangd\FacultyApiNew\bin\Debug\net10.0\publish\FacultyApiNew.deps.json
+C:\Users\yangd\FacultyApiNew\bin\Debug\net10.0\publish\FacultyApiNew.runtimeconfig.json
+C:\Users\yangd\FacultyApiNew\bin\Debug\net10.0\publish\FacultyApiNew.staticwebassets.endpoints.json

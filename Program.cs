@@ -8,7 +8,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontendApp", policy =>
     {
-       policy.WithOrigins("http://localhost:4200", "https://fmgmt-2.rotman.utoronto.ca")
+        policy.WithOrigins("http://localhost:4200", "https://fmgmt-2.rotman.utoronto.ca") // could be multiple 
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
